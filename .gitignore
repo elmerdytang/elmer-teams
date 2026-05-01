@@ -1,0 +1,18 @@
+# Claude Code session/settings spillover from working in this directory.
+# These are local user state, not part of the marketplace plugins themselves.
+.claude/
+!plugins/**/.claude-plugin/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Editor folders
+.vscode/
+.idea/
+
+# Node (in case anything in the future pulls in tooling)
+node_modules/
+*.log

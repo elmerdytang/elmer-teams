@@ -1,0 +1,22 @@
+{
+  "name": "dev-team",
+  "version": "1.0.0",
+  "description": "Brand-agnostic technical team for solopreneurs building software products. CTO agent orchestrates the SDLC across 8 skills: 5 stack-agnostic (api-spec-designer, db-schema-migration, debug-audit-test, deployment-checklist, sop-generator) plus brand-context-loader and 2 stack-conditional skills (nextjs-supabase-conventions, supabase-rls-patterns) that activate only when brand.md → Tech Stack declares the matching stack.",
+  "author": {
+    "name": "Elmer Dy Tang"
+  },
+  "keywords": [
+    "engineering",
+    "cto",
+    "sdlc",
+    "nextjs",
+    "supabase",
+    "brand-agnostic",
+    "solopreneur",
+    "agents",
+    "skills"
+  ],
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

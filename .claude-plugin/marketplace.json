@@ -1,0 +1,30 @@
+{
+  "name": "elmer-teams",
+  "description": "Brand-agnostic agent teams for solopreneurs running multiple brands. Three plugins — marketing-team, finance-team, dev-team — share a common brand.md manifest pattern at each project's root, and can be installed independently or together.",
+  "owner": {
+    "name": "Elmer Dy Tang"
+  },
+  "metadata": {
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "marketing-team",
+      "description": "5 agents (brand-strategist, content-engine, creative-director, demand-gen, performance-analyst) + 14 skills covering positioning, content production, demand generation, creative direction, and performance analysis.",
+      "source": "./plugins/marketing-team",
+      "strict": false
+    },
+    {
+      "name": "finance-team",
+      "description": "2 agents (cfo-founder for pricing/quote/profitability decisions; controller for monthly close, financial statements, and variance reports) + 12 skills. Reads each brand's transaction ledger and produces hand-off-ready output for bookkeepers, boards, or lenders.",
+      "source": "./plugins/finance-team",
+      "strict": false
+    },
+    {
+      "name": "dev-team",
+      "description": "1 agent (cto-founder) + 8 skills covering the SDLC: API spec, schema migrations, debug/audit/test, deployment checklists, SOPs (stack-agnostic), plus stack-conditional patterns for Next.js (App Router) and Supabase RLS that activate only when brand.md → Tech Stack matches.",
+      "source": "./plugins/dev-team",
+      "strict": false
+    }
+  ]
+}

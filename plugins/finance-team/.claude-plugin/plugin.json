@@ -1,0 +1,23 @@
+{
+  "name": "finance-team",
+  "version": "1.0.0",
+  "description": "Brand-agnostic finance team for solopreneurs. CFO agent for pricing/quote/profitability decisions; Controller agent for monthly close, financial statements (P&L, Balance Sheet, Cash Flow), and variance reporting. 12 skills total. Reads each brand's transaction ledger and brand.md to produce hand-off-ready output for bookkeepers, boards, or lenders.",
+  "author": {
+    "name": "Elmer Dy Tang"
+  },
+  "keywords": [
+    "finance",
+    "accounting",
+    "cfo",
+    "controller",
+    "financial-statements",
+    "pricing",
+    "brand-agnostic",
+    "solopreneur",
+    "agents",
+    "skills"
+  ],
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

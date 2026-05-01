@@ -1,0 +1,21 @@
+{
+  "name": "marketing-team",
+  "version": "1.0.0",
+  "description": "Brand-agnostic marketing team for solopreneurs running multiple brands. 5 agents + 14 skills covering positioning, content, demand gen, creative direction, and performance analysis. Adapts to any brand via a brand.md manifest at the project root.",
+  "author": {
+    "name": "Elmer Dy Tang"
+  },
+  "keywords": [
+    "marketing",
+    "brand-agnostic",
+    "solopreneur",
+    "content",
+    "demand-gen",
+    "creative",
+    "agents",
+    "skills"
+  ],
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

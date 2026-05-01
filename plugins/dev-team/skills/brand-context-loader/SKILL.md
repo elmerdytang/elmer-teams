@@ -121,6 +121,8 @@ Every `brand.md` should follow this structure. If a section is empty or not appl
 - Accounting software:
 - Tax jurisdiction:
 - Bank accounts (reference names only):
+- Ledger location: (relative path to the canonical transaction ledger, e.g. `./finance/ledger-2026.csv` or a Google Sheet reference)
+- Ledger format: (e.g. `quickbooks-online`, `simple-sheet`, `bank-statement`, `custom` — controller agent uses this to pick the right parser)
 
 ## Operations
 - Suppliers (reference names):

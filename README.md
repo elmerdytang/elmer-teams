@@ -1,94 +1,57 @@
-# marketing-team
+# elmer-teams — a marketplace of brand-agnostic agent teams
 
-A brand-agnostic Claude Code plugin for solopreneurs running multiple brands. One installed plugin serves every brand in your portfolio — each brand has its own `brand.md` manifest that the agents and skills read when you `cd` into that brand's project folder.
+Three Claude Code plugins for solopreneurs running multiple brands. One repo, one marketplace, three plugins you can install independently or together. Every plugin reads a single `brand.md` manifest at each project's root, so the same installed plugin serves every brand in your portfolio.
 
 ---
 
 ## The idea
 
-You own multiple brands. Each one needs marketing help — positioning, content, lead gen, pricing, reports — but hiring a marketing team per brand is impossible. The alternative: one AI team that loads whichever brand you're currently working on.
+You own multiple brands. Each one needs marketing help, financial reporting, and (sometimes) software work — but hiring a team per brand is impossible. The alternative: one set of AI teams that load whichever brand you're currently working on.
 
-This plugin is that team. Seven specialist agents + twenty-four skills that do their real work after reading a single file: `brand.md` at the root of each project.
-
-- Writing a cold email sequence for Brand A? `cd` into Brand A's folder, invoke `/marketing-team:demand-gen`, done.
-- Running a quarterly performance review for Brand B? `cd` into Brand B's folder, invoke `/marketing-team:performance-analyst`, done.
-- Pricing a new service for Brand C? `cd` into Brand C's folder, invoke `/marketing-team:cfo-founder`, done.
-
-No copy-paste context between projects. No drift. One canonical team.
+`cd` into Brand A's folder, invoke an agent, get on-brand work. `cd` into Brand B's folder, invoke the same agent, get different on-brand work. No copy-paste context between projects. No drift. One canonical set of agents, many brands.
 
 ---
 
-## Architecture
+## The three plugins
 
-```
-~/.claude/plugins/marketing-team/         (this plugin — one install, all brands)
-├── .claude-plugin/plugin.json
-├── agents/                               (7 agents)
-└── skills/                               (24 skills)
+| Plugin | Agents | Skills | What it does |
+|---|---|---|---|
+| `marketing-team` | 5 | 14 | Positioning, content, demand gen, creative direction, performance analysis |
+| `finance-team` | 2 | 12 | CFO (decisions: pricing, quotes, profitability) + Controller (records: monthly close, financial statements, variance reports) |
+| `dev-team` | 1 | 8 | CTO orchestrating the SDLC: API spec, schema, audits, deployment, SOPs — plus stack-conditional patterns for Next.js + Supabase |
 
-~/Projects/Brand-A/                       (per-brand project folder)
-├── brand.md                              ← the single source of truth for Brand A
-├── .claude/
-│   └── agent-memory/                     (accumulates over time, per-brand)
-└── ...
+Install one, two, or all three depending on what each brand needs.
 
-~/Projects/Brand-B/
-├── brand.md                              ← Brand B's manifest
-├── .claude/agent-memory/
-└── ...
-```
-
-**Every skill calls `brand-context-loader` first.** That skill reads `brand.md` from the current working directory and injects context into the session. No `brand.md` = the skill politely refuses to produce brand-facing work.
-
----
-
-## The team
-
-### Agents (7)
+### `marketing-team` — agents
 
 | Agent | Role |
 |---|---|
 | `brand-strategist` | Low-frequency: ICP, personas, positioning, messaging architecture. Updates brand.md. |
-| `content-engine` | Workhorse: newsletters, broadcasts, nurture sequences, content repurposing |
-| `creative-director` | Campaigns + shoots: briefs, concepts, photo/video direction, review |
-| `demand-gen` | B2B lead funnel: outbound, lead magnets, landing pages, nurture, direct response |
-| `performance-analyst` | Independent measurement: weekly rollups, monthly recaps, campaign post-mortems |
-| `cfo-founder` | Financial conscience: pricing, costs, margins, quotes, market benchmarks |
-| `cto-founder` | Technical leadership: API spec, schema, audits, deployment, SOPs |
+| `content-engine` | Workhorse: newsletters, broadcasts, nurture sequences, content repurposing. |
+| `creative-director` | Campaigns + shoots: briefs, concepts, photo/video direction, review. |
+| `demand-gen` | B2B lead funnel: outbound, lead magnets, landing pages, nurture, direct response. |
+| `performance-analyst` | Independent measurement: weekly rollups, monthly recaps, campaign post-mortems. |
 
-### Skills (24)
+### `finance-team` — agents
 
-**Foundation**
-- `brand-context-loader` — reads brand.md at project root, surfaces context
+| Agent | Role |
+|---|---|
+| `cfo-founder` | Decisions: pricing, costs, margins, quotes, market benchmarks. The financial conscience. |
+| `controller` | Records: reads the brand's transaction ledger, produces P&L, balance sheet, cash-flow statement, variance reports, and runs the monthly close. Hand-off-ready output for a bookkeeper or board. |
 
-**Strategy**
-- `icp-persona-builder`, `positioning-messaging-architect`
+### `dev-team` — agents
 
-**Content & email**
-- `email-broadcast-writer`, `email-nurture-builder`, `cold-email-writer`, `content-repurposer`
-
-**Direct response & lead gen**
-- `direct-response-copywriter`, `lead-magnet-designer`, `landing-page-builder`
-
-**Creative direction**
-- `campaign-brief-writer`, `photo-shotlist-director`, `video-shotlist-director`
-
-**Finance & ops**
-- `cost-tracker`, `pricing-calculator`, `profitability-analyzer`, `quote-generator`, `market-rate-benchmarker`
-
-**Technical**
-- `api-spec-designer`, `db-schema-migration`, `debug-audit-test`, `deployment-checklist`, `sop-generator`
-
-**Measurement**
-- `marketing-analytics-reporter`
+| Agent | Role |
+|---|---|
+| `cto-founder` | Technical leadership across the SDLC. API spec → schema → code audit → deployment → SOP. Stack-aware via brand.md. |
 
 ---
 
 ## How `brand.md` works
 
-Every project has one. It's the contract between you and the team.
+Every project has one. It's the contract between you and the teams. The plugins read it at the start of every session via the shared `brand-context-loader` skill (included in all three plugins).
 
-Minimal schema:
+Minimal schema (full version in [plugins/marketing-team/skills/brand-context-loader/SKILL.md](plugins/marketing-team/skills/brand-context-loader/SKILL.md)):
 
 ```markdown
 # Brand: [Name]
@@ -103,148 +66,120 @@ Minimal schema:
 - Personality (3–5 adjectives):
 - Words we use:
 - Words we never use:
-- Example of on-brand copy:
 
-## Business Units (only if the brand has more than one)
-- Unit 1 — [Name]: [one-line description]
-- Unit 2 — [Name]: [one-line description]
+## Business Units (only if more than one)
 
 ## Products / SKUs
 ## Customers
 ## Channels
+
 ## Pricing Rules
-- Currency:
+- Currency: (e.g., ₱, $, €)
 - Target gross margin:
 - Tax rate:
+
 ## Finance
-## Operations
+- Fiscal year:
+- Accounting software:
+- Tax jurisdiction:
+- Bank accounts (reference names only):
+- Ledger location:        ← required for controller
+- Ledger format:          ← required for controller (quickbooks-online | simple-sheet | bank-statement | custom)
+- Beginning balances:     ← needed if ledger doesn't cover full fiscal history
+- Budget location:        ← optional, needed for budget-variance reports
+
 ## Tech Stack (only if technical)
+- Primary language(s):
+- Framework(s):           ← dev-team's stack-conditional skills key off this
+- Database:
+- Hosting / deployment target:
+
 ## Portfolio Context (only if part of a larger portfolio)
 ## People
 ## Escalation rules
 ## Compliance / Regulatory (only if regulated)
 ```
 
-Full schema in [skills/brand-context-loader/SKILL.md](skills/brand-context-loader/SKILL.md).
+A `brand.md` field that's blank or `_TBD_` causes the relevant skill to ask the user to fill it in before producing output. No silent guessing.
+
+---
+
+## Repository layout
+
+```
+elmer-teams/                                        ← this repo
+├── .claude-plugin/marketplace.json                 ← lists the 3 plugins below
+├── plugins/
+│   ├── marketing-team/
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── agents/    (5 .md files)
+│   │   └── skills/    (14 folders, each with SKILL.md)
+│   ├── finance-team/
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── agents/    (2: cfo-founder, controller)
+│   │   └── skills/    (12 folders)
+│   └── dev-team/
+│       ├── .claude-plugin/plugin.json
+│       ├── agents/    (1: cto-founder)
+│       └── skills/    (8 folders)
+└── README.md
+```
+
+`brand-context-loader` lives in **all three** plugins (each plugin is self-contained; no cross-plugin dependencies). Keep them in sync if you edit it.
 
 ---
 
 ## Install
 
-### Local development (testing this plugin before publishing)
+### Local development (test before publishing)
 
 From any project folder:
 
 ```bash
-claude --plugin-dir /path/to/marketing-team
+claude --plugin-dir /path/to/elmer-teams/plugins/marketing-team
 ```
 
 Then invoke any agent or skill:
 
 ```
 /marketing-team:brand-strategist
-/marketing-team:cost-tracker
-/marketing-team:demand-gen
+/finance-team:controller
+/dev-team:cto-founder
 ```
 
 Edit a skill? Run `/reload-plugins` in the Claude Code session to pick up changes without restart.
 
-### User-level install (once, applies to every project on this machine)
-
-Publish the plugin to a git repo and set up a personal marketplace, then:
+### Publish as a marketplace on GitHub
 
 ```bash
-claude plugin install marketing-team@your-marketplace --scope user
+cd /path/to/elmer-teams
+gh repo create elmer-teams --public --source=. --push
 ```
 
-Setup guide below.
+Then in any project folder:
 
----
+```
+/plugin marketplace add <your-github-username>/elmer-teams
+/plugin install marketing-team@<your-github-username>/elmer-teams
+/plugin install finance-team@<your-github-username>/elmer-teams
+/plugin install dev-team@<your-github-username>/elmer-teams
+```
 
-## Publishing as a plugin
+Install only the plugins you need per machine.
 
-Step-by-step to make this installable on any of your machines (and shareable later):
+### Update workflow
 
-### 1. Push this folder to GitHub
+When you change a plugin:
 
 ```bash
-cd /path/to/marketing-team
-git init
-git add .
-git commit -m "Initial marketing-team plugin"
-gh repo create marketing-team --private --source=. --push
-```
-
-### 2. Create a personal marketplace repo
-
-A marketplace is a separate git repo that lists your plugins. Minimal setup:
-
-```bash
-mkdir ~/claude-plugins && cd ~/claude-plugins
-```
-
-Create `marketplace.json`:
-
-```json
-{
-  "plugins": [
-    {
-      "name": "marketing-team",
-      "path": "./marketing-team",
-      "version": "1.0.0",
-      "description": "Brand-agnostic marketing team"
-    }
-  ]
-}
-```
-
-Add the plugin as a git submodule (or just copy it in for now):
-
-```bash
-git submodule add https://github.com/<your-user>/marketing-team ./marketing-team
-git init && git add . && git commit -m "Initial marketplace"
-gh repo create claude-plugins --private --source=. --push
-```
-
-### 3. Register the marketplace in your settings
-
-Add to `~/.claude/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "personal": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/<your-user>/claude-plugins"
-      }
-    }
-  }
-}
-```
-
-### 4. Install from the marketplace
-
-```bash
-claude plugin install marketing-team@personal --scope user
-```
-
-Now available in every project folder on every machine where you've installed it.
-
-### 5. Update workflow
-
-When you change the plugin:
-
-```bash
-# In the marketing-team repo
-git commit -am "update skill X"
+git commit -am "update controller variance-report-builder"
 git push
 ```
 
-Bump `version` in `.claude-plugin/plugin.json`. Then in any project:
+Bump `version` in the plugin's `plugin.json`. Then in any project:
 
-```bash
-claude plugin update marketing-team@personal
+```
+/plugin update marketing-team@<your-github-username>/elmer-teams
 ```
 
 ---
@@ -253,22 +188,31 @@ claude plugin update marketing-team@personal
 
 ```bash
 mkdir ~/Projects/New-Brand && cd ~/Projects/New-Brand
-# Scaffold brand.md using the schema (copy from skills/brand-context-loader/SKILL.md)
 touch brand.md
-# Fill in identity, voice, audience, pricing rules
-# Done — the full team is available immediately
+# Fill in identity, voice, audience, pricing rules, finance (and tech stack if applicable)
 claude
 > /marketing-team:brand-strategist
 ```
 
+A new brand inherits the full team immediately. Memory is project-scoped, so what each agent learns about Brand A stays in Brand A's `.claude/agent-memory/<agent-name>/`.
+
 ---
 
-## What this plugin deliberately does NOT do
+## What these plugins deliberately do NOT do
 
-- **Does not write brand.md for you.** You (or the brand-strategist agent in conversation with you) fill it in. Agents never silently edit brand.md.
-- **Does not sync brand knowledge across brands.** Memory is project-scoped. What the CFO learned about Brand A's pricing stays in Brand A's `.claude/agent-memory/`.
-- **Does not replace a human marketing director for venture-scale operations.** It's built for solopreneurs and small portfolios.
-- **Does not implement code for technical projects.** The cto-founder and technical skills design, audit, and document — implementation is still your job (or Claude Code's main agent, not these specialists).
+- **Do not write `brand.md` for you.** You (or the brand-strategist agent in conversation with you) fill it in. Agents never silently edit brand.md.
+- **Do not sync brand knowledge across brands.** Memory is project-scoped. What CFO learned about Brand A's pricing stays in Brand A's project.
+- **Do not write implementation code** (dev-team is for spec, audit, SOPs — not coding).
+- **Do not file taxes** (controller estimates tax for statements; actual filing requires a CPA and a future tax-compliance agent).
+- **Do not replace a human marketing director / CFO / CTO at venture scale.** Built for solopreneurs and small portfolios.
+
+---
+
+## Roadmap
+
+- **`finance-team`:** `forecast-builder`, `budget-builder`, `runway-calculator`, `tax-compliance` agent
+- **`dev-team`:** generic `multi-channel-notifier` skill (clean replacement for the inqry-PM-specific dispatcher)
+- **`marketing-team`:** stable; v1 scope
 
 ---
 
