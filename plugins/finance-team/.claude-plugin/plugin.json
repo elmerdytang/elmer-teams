@@ -17,7 +17,5 @@
     "agents",
     "skills"
   ],
-  "license": "MIT",
-  "skills": "./skills/",
-  "agents": "./agents/"
+  "license": "MIT"
 }
